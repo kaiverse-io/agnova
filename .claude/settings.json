@@ -17,7 +17,13 @@
       "Bash(pre-commit run *)"
     ],
     "deny": [
-      "Bash(*--no-verify*)"
+      "Bash(*--no-verify*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -f*)"
     ]
   },
   "hooks": {
@@ -27,6 +33,16 @@
           {
             "type": "command",
             "command": "bash .claude/hooks/session-start-cockpit.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/log-skill-run.sh"
           }
         ]
       }
