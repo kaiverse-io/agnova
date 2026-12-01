@@ -15,6 +15,7 @@ Run an AI agent as a first-class participant in a Buzz workspace.
 
 ```
 ARCHITECTURE.md                  — component docs; just ci-arch enforces coverage (see below)
+CONSTITUTION.md                  — non-negotiable operating invariants (CODEOWNERS-protected)
 src/agnova/   — application source (see import contracts in .importlinter)
 tests/                           — pytest suite; tests/boundary/ = behaviour contracts that survive a rewrite (slot)
 prompts/                         — versioned prompt artifacts (never inline — see prompts/README.md)
@@ -33,6 +34,7 @@ docs/decisions/adrs/             — MADR decision records
 
 ## Hard rules
 
+- Enforce [CONSTITUTION.md](CONSTITUTION.md) (evidence hierarchy, blind review, safety veto, truthful bargaining).
 <!-- ── PROJECT INVARIANTS SLOT ────────────────────────────────────────────── -->
 <!-- Add project-specific invariants here. Examples:                           -->
 <!--   "Nothing in core/ may import boto3 or any cloud SDK."                  -->
@@ -41,17 +43,24 @@ docs/decisions/adrs/             — MADR decision records
 
 ## How to work here
 
+- `just test-fast <paths>` (or `uv run pytest <paths>`) during iteration — skips the
+  whole-package coverage floor so targeted single-file runs pass fast.
 - `just ci` after each logical change — it is exactly what CI runs: lint, type-check, import
-  boundaries, shell lint, file-size and gate-integrity checks, tests, docs links, architecture
-  coverage. Don't invent a second linter run; fix what `just ci` reports.
+  boundaries, shell lint, file-size and gate-integrity checks, tests (`just ci-test`, which
+  enforces `--cov-fail-under`), docs links, architecture coverage. Don't invent a second linter
+  run; fix what `just ci` reports.
 - `just verify` before saying a task is done. It starts as `just ci`; the project extends it with
   what "ran it like a user" means here.
+- `just clean` to clear `.pytest_cache`, `.ruff_cache`, `.mypy_cache`, `.coverage*`, and build
+  artifacts. In containers, `/tmp` is often RAM-backed `tmpfs`: keep large scratch files out of
+  `/tmp` (or delete them in test/module teardown); `tmp_path_retention_policy = "failed"` keeps
+  only the last failed test's temp dir.
 - `just fmt` to auto-format (ruff format + ruff check --fix).
 - `just sync` after changing `pyproject.toml`.
 - Conventional commits enforced: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`.
 - All significant decisions → MADR ADR in `docs/decisions/adrs/` first.
 - Coverage ratchet: `fail_under` in `[tool.coverage.report]` (and matching
-  `--cov-fail-under` in pytest `addopts`) — only ever increase it. Initial floor is
+  `--cov-fail-under` in `just ci-test`) — only ever increase it. Initial floor is
   stamped from the Copier answer `coverage_fail_under` (per package via
   `python_package_name` as the cov target); raise both values together after measuring.
 

@@ -40,6 +40,30 @@ prefix_rule(
 )
 
 prefix_rule(
+    pattern = ["git", "push", "origin", "main"],
+    decision = "forbidden",
+    justification = "Direct push to main is forbidden — push a feature branch and open a PR.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "origin", "master"],
+    decision = "forbidden",
+    justification = "Direct push to master is forbidden — push a feature branch and open a PR.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "-u", "origin", "main"],
+    decision = "forbidden",
+    justification = "Direct push to main is forbidden — push a feature branch and open a PR.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "-u", "origin", "master"],
+    decision = "forbidden",
+    justification = "Direct push to master is forbidden — push a feature branch and open a PR.",
+)
+
+prefix_rule(
     pattern = ["git", "reset", "--hard"],
     decision = "forbidden",
     justification = "git reset --hard discards uncommitted work irrecoverably — ask a human first.",

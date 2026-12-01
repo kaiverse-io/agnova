@@ -54,11 +54,8 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = [
-    "--cov=agnova",
-    "--cov-report=term-missing",
-    "--cov-fail-under=90",
-]
+tmp_path_retention_policy = "failed"
+tmp_path_retention_count = 1
 
 [tool.coverage.run]
 source = ["agnova"]
@@ -66,6 +63,8 @@ branch = true
 
 [tool.coverage.report]
 # Ratchet (bucket B): only increase this value, never decrease it.
+# Initial value stamped from Copier answer coverage_fail_under; enforced by `just ci-test`
+# (never lower; keep the Copier answer in sync).
 fail_under = 90
 
 [tool.hatch.build.targets.wheel]
