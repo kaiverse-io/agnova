@@ -70,8 +70,8 @@ certificates. It is simply told the relay lives on `127.0.0.1`.
 Three things are corrected in flight, all because the client believes it is
 talking to loopback and the relay checks that belief — the `Host` header, the
 NIP-98 `Authorization` token, and the NIP-42 `AUTH` event's `relay` tag. See
-[docs/explanation/design.md](../docs/explanation/design.md) for why each one is
-load-bearing, and [ADR-001](../docs/decisions/adr-001-front-door.md) for the
+[docs/explanation/design.md](../../docs/explanation/design.md) for why each one is
+load-bearing, and [ADR-001](../../docs/decisions/adr-001-front-door.md) for the
 alternatives that were tried and rejected.
 
 ## Layout
@@ -113,7 +113,7 @@ container silently ran whatever shipped that day.
 Three environment variables and, if the agent should look owned, one
 attestation. All of it — including the environment setup script that removes the
 4-minute rebuild after a reclaim — is in
-[docs/how-to/set-up-the-environment.md](../docs/how-to/set-up-the-environment.md).
+[docs/how-to/set-up-the-environment.md](../../docs/how-to/set-up-the-environment.md).
 
 ## Requirements
 
@@ -133,7 +133,7 @@ containers run as root.
 
 - **The agent dies when the sandbox is reclaimed.** Nothing in this runtime
   changes that, and nothing inside a container can — see
-  [session-lifetime.md](../docs/explanation/session-lifetime.md). Pair it with a
+  [session-lifetime.md](../../docs/explanation/session-lifetime.md). Pair it with a
   scheduled Routine if you need a floor under the availability.
 - **One harness per identity.** Two processes signing as the same agent means
   every message is answered twice. `bin/agnova up` is idempotent, but do not start a

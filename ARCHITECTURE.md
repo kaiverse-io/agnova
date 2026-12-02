@@ -1,10 +1,22 @@
 # Agnova Architecture
 
 > Hand-maintained, not generated. `just ci-arch` fails CI if a top-level module/package under
-> `src/agnova/` has no matching section here — see `AGENTS.md` "Architecture
-> documentation". Diagrams are plain ASCII/Unicode box-drawing text in an untagged fenced code
-> block, not Mermaid — a diagram you can update in the same PR as the code, not a separate
-> rendering step.
+> `src/agnova/` has no matching section here, or no box in the Component
+> Diagram — see `AGENTS.md` "Architecture documentation". Diagrams are plain ASCII/Unicode
+> box-drawing text in an untagged fenced code block, not Mermaid — a diagram you can update in
+> the same PR as the code, not a separate rendering step.
+>
+> The views follow the [C4 model](https://c4model.com/) levels (which is notation-independent,
+> so plain text is a valid rendering) and [arc42](https://arc42.org/overview)'s view names:
+>
+> | Section | C4 level | arc42 view |
+> |---|---|---|
+> | System Overview | Context + Container | §3 Context and Scope, §6 Runtime View |
+> | Component Diagram | Component | §5 Building Block View, level 1 |
+> | A component's own diagram | Code (only where it earns it) | §5 Building Block View, level 2 |
+>
+> Every diagram: a one-line title saying what it shows, one notation throughout, and a label on
+> any arrow whose meaning isn't obvious (`──reads──▶`, `──HTTP──▶`).
 
 ## Executive Summary
 
@@ -15,6 +27,9 @@ channel today; a multi-protocol adapter seam is deferred. It must not import a c
 or memory engine in-process — those talk over HTTP/OpenAPI only.
 
 ## System Overview
+
+Runtime view: how a request or event moves through the running system, including everything
+outside it.
 
 ```
   Buzz relay  <──TLS──>  frontdoor (optional)  <──ws──>  buzz-acp (ACP harness)
@@ -28,10 +43,29 @@ or memory engine in-process — those talk over HTTP/OpenAPI only.
                              └─qortia backend──> Qortia service (HTTP, /v1/*)
 ```
 
+## Component Diagram
+
+Static view: which top-level component under `src/agnova/` depends on which.
+One box per component, an arrow `A ──▶ B` wherever `A` imports `B`; external services stay in
+the System Overview above. This is the diagram `.importlinter`'s contracts should agree with — a
+forbidden import is an arrow that must not exist here.
+
+`just ci-arch` checks that every top-level component is named inside this section's fenced block,
+so a new component cannot land without a box. It does not check the arrows; `/arch-review` does.
+
+```
+  supervise ──▶ config, dna, checkpoint, runtime, frontdoor
+  engram    ──▶ config, memory
+  scaffold  ──▶ config, nostr
+  selftest  ──▶ config, nostr, mint_auth_tag, runtime
+  frontdoor ──▶ config, nostr, mint_auth_tag
+  checkpoint, dna, upstream ──▶ config
+```
+
 ## Components
 
 Each top-level module or package directly under `src/agnova/` gets a `##`
-section below. `just ci-arch` only checks that the section exists.
+section below. `just ci-arch` checks that the section exists.
 
 ## checkpoint
 
