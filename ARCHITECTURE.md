@@ -26,6 +26,11 @@ git-bundle upload), and enforces operator-owned DNA integrity at boot. Buzz is t
 channel today; a multi-protocol adapter seam is deferred. It must not import a control plane
 or memory engine in-process — those talk over HTTP/OpenAPI only.
 
+## Intentional Non-Goals
+
+<!-- What this project deliberately leaves out (and why), so coding agents do not re-invent
+     rejected layers or pull out-of-scope dependencies into core. -->
+
 ## System Overview
 
 Runtime view: how a request or event moves through the running system, including everything
