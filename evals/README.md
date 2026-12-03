@@ -69,3 +69,11 @@ not something this harness should paper over.
 `mrr=0.481` — floors set at 5% below this baseline (`RECALL_AT_5_FLOOR=0.80`,
 `MRR_FLOOR=0.40` in `run_recall_eval.py`), matching Qortia REH's own convention for setting
 floors from a measured number rather than a guessed target.
+
+---
+
+## Dev-agent skill ablation (`evals/dev/`)
+
+> **Bucket D.** Dev-agent evals (`.agents/skills/`, `AGENTS.md` rules) live apart from the memory-quality harness above. Shared maths (`pass@k`, `pass^k`, cost per passing trial): `metrics.py`.
+
+`just eval-gate` runs `evals/dev/ablate_skill.py --gate` over `evals/dev/golden/*.json` (files named `*.example.json` are ignored, so a fresh stamp is a no-op with a notice). Gate rules: `lift >= 0`, zero regressed cases, within declared token/cost budget, `lift == 0` flagged as `prune_candidate`. For running multi-trial evals, prefer Inspect AI or Promptfoo and feed exported results here.
