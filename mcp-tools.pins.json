@@ -1,0 +1,27 @@
+{
+  "canonicalization": "json.dumps(tool, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=False)",
+  "server": "agnova-memory",
+  "tools": {
+    "context": {
+      "sha256": "b98068396302ac7e0455bd7686bb4915b69153be8b0791b5be8d3820d32eb580"
+    },
+    "forget": {
+      "sha256": "1f002512d3f75e103fc59f90d6b46ddb398d4c39cf6f38603d7bea6addec497e"
+    },
+    "get": {
+      "sha256": "15e7ddd6f6121f8058fb84f5c5f64f22e79bc02f1dbd1feb119d92636875fa2e"
+    },
+    "outcome": {
+      "sha256": "73fbe4f57038f709dd6e532d9ad269842a77742bb41fd8dc9cb3021f7b897bbd"
+    },
+    "recall": {
+      "sha256": "9697740bd4020e0cb8631dc0b4c60305ad861a8f69ab8a246a462432e115c08b"
+    },
+    "reflect": {
+      "sha256": "cec11bf85d99400d24d44dfef4cf461e420efab9da03e3bd1051b52864ef0b2f"
+    },
+    "remember": {
+      "sha256": "8528dd7473fd9a40ec1350ce7472b6ead992c24990acbf2430439bddaee1cb4e"
+    }
+  }
+}
