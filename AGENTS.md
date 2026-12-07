@@ -1,7 +1,7 @@
 ---
 kind: agent-context
 status: active
-last_reviewed: 2026-12-06
+last_reviewed: "2026-12-07"
 ---
 
 # Agnova — Agent Context
@@ -13,30 +13,33 @@ Run an AI agent as a first-class participant in a Buzz workspace.
 ## Hard rules & invariants
 
 - Enforce [CONSTITUTION.md](CONSTITUTION.md) (evidence hierarchy, blind review, safety veto, truthful bargaining).
-- [OUTCOMES.md](OUTCOMES.md) & `docs/explanation/customers.md` define target users, KPIs, and `just verify` checks (review rules: `docs/how-to/review-agent-changes.md`).
+- [OUTCOMES.md](OUTCOMES.md) & `docs/explanation/customers.md` define target users, KPIs, and `just verify` checks (`docs/how-to/review-agent-changes.md`).
 <!-- ── PROJECT INVARIANTS SLOT ────────────────────────────────────────────── -->
-<!-- Add project-specific non-inferable invariants here (e.g. import/DB rules). -->
+<!-- Add project-specific non-inferable invariants here (prefer deterministic checks first). -->
 <!-- ─────────────────────────────────────────────────────────────────────── -->
 
-## Workflow & CI gates
+## Rule-to-enforcer map
 
-- **Inner loop**: `just test-fast <paths>` (or `uv run pytest <paths>`) + `uv run ruff check <paths>`.
-- **Pre-handoff**: `just verify` (`just ci` + [OUTCOMES.md](OUTCOMES.md) checks). Never claim done without green `just verify` on `HEAD` (or state explicitly if blocked here).
-- **Formatting & env**: `just fmt`, `just sync` (after `pyproject.toml`), `just clean`. Keep large scratch files out of `/tmp`.
-- **Architecture**: `just ci-arch` requires a `ARCHITECTURE.md` `## <Component>` section + Component Diagram box and `.importlinter`-consistent edges for every top-level module in `src/agnova/` in the same PR.
-- **Decisions, prompts & map**: check `docs/feature-map.md`; significant decisions → `docs/decisions/adrs/` (MADR) first; prompts >=200 chars → `prompts/`.
-- **Coverage ratchet**: only raise `fail_under` + `--cov-fail-under` together.
-- **Commits**: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`).
+| Rule | Enforced by |
+|---|---|
+| Architecture layers, `_private` boundaries, vendor-free `core/` (even `TYPE_CHECKING`) | `importlinter:layered-architecture`, `importlinter:pure-core-no-vendor-sdks`, `just:ci-arch` |
+| Anti-slop: real assertions, <=8% prose comments, no stray `.md`, rationale on suppressions | `script:scripts/check_anti_slop.py`, `opengrep:agent-no-bare-noqa`, `opengrep:agent-no-bare-type-ignore` |
+| Prompts >=200 chars stored in `prompts/` (12FA F2) | `opengrep:no-inline-prompt-literals` |
+| Conventional Commits, zero `Co-authored-by` trailers, no direct `main` push, no `--no-verify` | `just:_ci-commits`, `script:scripts/check-no-push-main.sh`, `script:scripts/workflow_guard.py`, `opengrep:agent-no-skip-verify` |
+| Feature map paths/test-nodes/CLI subcommands & formal `sync_commit` freshness | `just:_ci-feature-map`, `script:scripts/check_formal_models.py` |
+| Coverage floor & workflow gate parity | `just:_ci-gate-integrity` |
+| Significant architectural trade-offs recorded in `docs/decisions/adrs/` before code | [judgment] |
 
-## Memory & hygiene
+## Workflow & memory
 
-- `.agents/memory/` is git-tracked and **public**: project lessons only (one file per insight + `MEMORY.md` index; never personal context, preferences, or secrets). Log friction to `.agents/memory/papercuts.md` for `/dev-coach`.
-- **Forbidden**: `--no-verify`, `pre-commit uninstall`, inline prompts >=200 chars, bare `# noqa`/`# type: ignore`, hardcoded secrets, `continue-on-error: true`, direct commits to `main`, `Co-authored-by` trailers.
+- **Inner loop**: `just test-fast <paths>` + `uv run ruff check <paths>` + `just preflight` (<1s local static gate).
+- **Pre-handoff**: `just verify` (or `just ci-remote` on cloud runners). Never claim done on red/cancelled CI; keep large scratch files out of `/tmp`.
+- `.agents/memory/` is git-tracked and **public** (`just:_ci-memory`): project lessons only (`MEMORY.md` index; never personal context or secrets). Log friction to `.agents/memory/papercuts.md` for `/dev-coach` to encode into deterministic checks.
 
 <!-- cockpit-section:start (kept in sync with chassis's own root AGENTS.md — see justfile ci-lint) -->
 ## AI-usage cockpit & coaching
 
 - Detail: [docs/explanation/harness-and-cockpit.md](docs/explanation/harness-and-cockpit.md). Harness sandboxes require human trust; CI + git remain the floor.
 - `just metrics` / `just monitor` run inside devcontainers; the session-start hook reports whether `graphify` and `ctx` are present.
-- Run `/dev-coach` periodically (or after corrections) to promote `.agents/memory/papercuts.md` lessons into durable rules/gates.
+- Run `/dev-coach` periodically (or after corrections) to promote `.agents/memory/papercuts.md` lessons into deterministic checks first and `AGENTS.md` last.
 <!-- cockpit-section:end -->
