@@ -5,7 +5,7 @@ ENV GOTOOLCHAIN=local
 
 WORKDIR /src
 RUN git clone --depth 1 --branch "v${GITLEAKS_VERSION}" https://github.com/gitleaks/gitleaks.git . \
-    && go mod edit -droptoolchain \
+    && sed -i '/^toolchain /d' go.mod \
     && go get golang.org/x/text@v0.41.0 \
     && go mod tidy \
     && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X github.com/zricethezav/gitleaks/v8/cmd.Version=${GITLEAKS_VERSION}" -o /usr/local/bin/gitleaks .
