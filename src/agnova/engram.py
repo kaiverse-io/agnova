@@ -21,6 +21,7 @@ what identity is.
 from __future__ import annotations
 
 import hashlib
+import hmac
 import subprocess
 import time
 
@@ -67,7 +68,7 @@ def publish(cfg: AgentConfig) -> int:
     digest = hashlib.sha256(body.encode()).hexdigest()
 
     live = _buzz(["mem", "hash", "core", "--owner", cfg.owner_pubkey])
-    if live.returncode == 0 and live.stdout.strip() == digest:
+    if live.returncode == 0 and hmac.compare_digest(live.stdout.strip(), digest):
         print(f"{GREEN}✓{RESET} core engram already matches the repo — nothing to publish")
         return 0
 
