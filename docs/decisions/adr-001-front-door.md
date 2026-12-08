@@ -8,7 +8,7 @@
 `buzz-acp` — Buzz's own agent harness — could not connect to the relay from a
 Claude Code cloud sandbox. It failed at the WebSocket upgrade with
 `403 Forbidden`. The relay offers no HTTP streaming fallback: its surface is
-`POST /events`, `/query`, `/count`, with no SSE and no long-poll.
+`POST .../events`, `.../query`, `.../count`, with no SSE and no long-poll.
 
 Three prior investigations concluded that the environment's proxy blocked
 WebSocket upgrades outright, and the sandbox's own proxy documentation lists
@@ -47,7 +47,7 @@ tunnelled upgrade.
 
 - Real WebSocket push — no poll interval.
 - Presence works. The relay refuses ephemeral events on HTTP outright
-  (`POST /events` with kind 20001 returns
+  (`POST .../events` with kind 20001 returns
   `400 "kind 20001 is only accepted via WebSocket"`), so a green dot was
   impossible under both rejected designs, and is verified working under this one.
 - `buzz-acp` runs **stock** — no fork, no patched CA store, no `/etc/hosts`

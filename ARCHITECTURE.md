@@ -2,7 +2,7 @@
 
 > Hand-maintained, not generated. `just ci-arch` fails CI if a top-level module/package under
 > `src/agnova/` has no matching section here, or no box in the Component
-> Diagram — see `AGENTS.md` "Architecture documentation". Diagrams are plain ASCII/Unicode
+> Diagram — see `AGENTS.md` "Rule-to-enforcer map". Diagrams are plain ASCII/Unicode
 > box-drawing text in an untagged fenced code block, not Mermaid — a diagram you can update in
 > the same PR as the code, not a separate rendering step.
 >
@@ -56,7 +56,7 @@ the System Overview above. This is the diagram `.importlinter`'s contracts shoul
 forbidden import is an arrow that must not exist here.
 
 `just ci-arch` checks that every top-level component is named inside this section's fenced block,
-so a new component cannot land without a box. It does not check the arrows; `/arch-review` does.
+so a new component cannot land without a box. It does not check the arrows; `.importlinter` contracts enforce forbidden edges.
 
 ```
   supervise ──▶ config, dna, checkpoint, runtime, frontdoor

@@ -26,9 +26,9 @@ Run an AI agent as a first-class participant in a Buzz workspace.
 | Anti-slop: real assertions, <=8% prose comments, no stray `.md`, rationale on suppressions | `script:scripts/check_anti_slop.py`, `opengrep:agent-no-bare-noqa`, `opengrep:agent-no-bare-type-ignore` |
 | Prompts >=200 chars stored in `prompts/` (12FA F2) | `opengrep:no-inline-prompt-literals` |
 | Conventional Commits, zero `Co-authored-by` trailers, no direct `main` push, no `--no-verify` | `just:_ci-commits`, `script:scripts/check-no-push-main.sh`, `script:scripts/workflow_guard.py`, `opengrep:agent-no-skip-verify` |
-| Feature map paths/test-nodes/CLI subcommands & formal `sync_commit` freshness | `just:_ci-feature-map`, `script:scripts/check_formal_models.py` |
+| Feature map, doc-to-code truthfulness & formal `sync_commit` freshness | `just:_ci-feature-map`, `script:scripts/check_doc_truth.py`, `script:scripts/check_formal_models.py` |
 | Coverage floor & workflow gate parity | `just:_ci-gate-integrity` |
-| Significant architectural trade-offs recorded in `docs/decisions/adrs/` before code | [judgment] |
+| Significant architectural trade-offs recorded in `docs/decisions/` before code | [judgment] |
 
 ## Workflow & memory
 

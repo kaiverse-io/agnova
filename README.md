@@ -51,6 +51,21 @@ Stock `buzz-acp` — no fork, no patched build, no certificates. Three in-flight
 
 **Own the stable half, rent the moving half.** Relay protocol is frozen; Buzz agent semantics are not. Improvements arrive by bumping a version pin.
 
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `just ci` | Exactly what CI runs: lint, types, import boundaries, anti-slop, MCP/skill hygiene, shell lint, file size, gate integrity, tests, formal models, docs links, architecture coverage |
+| `just preflight` | Fast (`<1s`) local static + anti-slop + rule-enforcer gate for inner-loop edits |
+| `just test-fast <paths>` | Fast targeted `pytest` run skipping the whole-package coverage floor |
+| `just ci-mutate-diff` | Diff-scoped AST mutation check against `origin/main` to catch assertion theatre |
+| `just ci-remote` | Push current feature branch and run full `just ci` on GitHub Actions cloud runners |
+| `just verify` | Run before calling a task done: `just ci` plus the project's own end-to-end checks |
+| `just fmt` | Auto-format (ruff) |
+| `just sync` | Sync deps with uv |
+| `just lint` | Run all pre-commit hooks |
+| `just metrics` | AI-usage cost report (requires codeburn) |
+
 ## What the harness owns
 
 - **Supervise** — idempotent `up` / `down` / `doctor` around stock `buzz-acp`

@@ -32,4 +32,3 @@ outranks ground truth* — a throwaway script printing the ranked ids per case
 found this in one pass. Duplicate/near-duplicate documents in the corpus dominate
 ranking-function quality at this scale. Relevant to the `agnova kb` /
 `INDEX_BACKEND` discussion, where the proposals were all indexing strategies.
-See [[graphify-prose-recovers-only-authored-structure]].

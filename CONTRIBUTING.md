@@ -81,8 +81,11 @@ preserving:
 
 ## Pull requests
 
-Conventional-ish commit subjects (`agnova: …`, `docs: …`), imperative mood, and a
-body explaining *why* when the change is not obvious.
+1. Branch off `main`.
+2. Make changes; run `just fmt` and `just preflight` in the inner loop, then `just ci` (or `just ci-remote` on cloud runners) — CI must be green before merging.
+3. Commit with [conventional commits](https://www.conventionalcommits.org/):
+   `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `perf:`, imperative mood, and a body explaining *why* when the change is not obvious.
+4. Open a PR; all CI checks must pass.
 
 State what you verified and how. "Ran the tests" is fine; "should work" is not —
 this software signs messages under someone's identity, and a plausible-looking
@@ -90,6 +93,8 @@ change that breaks that fails quietly and confusingly.
 
 If you find a defect while reading rather than while running, say so in the PR.
 That is how three of the current tests came to exist.
+
+See the **Hard rules & invariants** and **Rule-to-enforcer map** sections of `AGENTS.md` — these apply to humans and agents equally.
 
 ## Security
 
