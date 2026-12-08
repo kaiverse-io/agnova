@@ -41,7 +41,7 @@ fixed in the same change:
    verbatim — every ordinary multi-word query returned zero results unless it happened to
    quote the source exactly. Fixed: the query is now split into words and ANDed
    (word-boundary, case-insensitive) — matching Qortia's own `plainto_tsquery` precedent
-   (`docs/03-eval-strategy.md` in the qortia repo: exact-token, no stemming, no fuzzy
+   (`qortia:docs/03-eval-strategy.md` in the qortia repo: exact-token, no stemming, no fuzzy
    fallback — the fix keeps that same determinism principle, just per-word instead of
    whole-phrase).
 2. **Raw substring matching had no word boundary.** A query for `"cat"` matched inside
@@ -98,8 +98,9 @@ with-skill arm exceeds its budget. See `golden/skill-ablation.example.json`.
   the outcomes. A hand-written pass/fail value proves nothing. Chassis ships no real fixtures
   because they are project-specific.
 - **`lift == 0` passes but is flagged `prune_candidate`:** a skill with no measured benefit costs
-  context on every session. `/dev-coach` reports it with the other pruning signals (chassis's
-  `docs/explanation/skill-lifecycle-principles.md` explains each trigger and its instrument).
+  context on every session. `/dev-coach` reports it with the other pruning signals (see
+  [chassis's skill-lifecycle-principles.md](https://github.com/kaiverse-io/chassis/blob/main/docs/explanation/skill-lifecycle-principles.md)
+  for each trigger and its instrument).
 - **Use `k >= 3` where a trial is non-deterministic.** `pass@k` says the agent *can* do it;
   `pass^k` says it *reliably* does. Gate on `pass^k` for anything a user depends on.
 - **Cost per passing trial** counts every trial's tokens, failures included, so a skill that wins by

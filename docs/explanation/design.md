@@ -103,7 +103,7 @@ hostname, and a CDN sits in front of it. A request arriving with
 `Host: 127.0.0.1:8443` is rejected with 403 before the relay ever sees it.
 
 **2. The NIP-98 `Authorization` token.** `buzz-acp` also uses the relay's HTTP
-bridge (`POST /query`, `POST /events`) — channel discovery runs entirely over
+bridge (`POST .../query`, `POST .../events`) — channel discovery runs entirely over
 it — and derives that base URL from the relay URL it was given. NIP-98 signs the
 request URL in a `u` tag. Buzz's verifier treats `localhost`, `127.0.0.1` and
 `::1` as three distinct hosts *on purpose*, documented as closing a
