@@ -17,6 +17,7 @@ a traceback.
 
 from __future__ import annotations
 
+import contextlib
 import os
 import shutil
 import signal
@@ -27,8 +28,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from agnova import config as agent_config  # noqa: E402, F401 -- re-exported for test monkeypatching
-from agnova.config import PACKAGE_DIR, ROOT, AgentConfig  # noqa: E402
+from agnova import config as agent_config
+from agnova.config import PACKAGE_DIR, ROOT, AgentConfig
 
 GREEN, RED, YELLOW, DIM, RESET = "\033[32m", "\033[31m", "\033[33m", "\033[2m", "\033[0m"
 
@@ -97,10 +98,8 @@ def stop(cfg: AgentConfig, service: str) -> bool:
     try:
         os.killpg(os.getpgid(pid), signal.SIGTERM)
     except (ProcessLookupError, PermissionError):
-        try:
+        with contextlib.suppress(ProcessLookupError):
             os.kill(pid, signal.SIGTERM)
-        except ProcessLookupError:
-            pass
     for _ in range(30):
         if running_pid(cfg, service) is None:
             break

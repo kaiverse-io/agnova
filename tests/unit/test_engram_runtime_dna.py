@@ -99,7 +99,7 @@ def test_engram_publish_failure(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
 
 def test_runtime_read_lock(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(runtime, "ROOT", tmp_path)
-    with pytest.raises(SystemExit, match="no runtime.lock"):
+    with pytest.raises(SystemExit, match=r"no runtime\.lock"):
         runtime.read_lock()
     (tmp_path / "runtime.lock").write_text("repo = x\nref = main\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="missing"):

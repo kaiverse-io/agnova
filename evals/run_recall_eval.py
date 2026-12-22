@@ -35,7 +35,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from agnova.memory.git_backend import GitMemoryBackend  # noqa: E402
+from agnova.memory.git_backend import GitMemoryBackend
 
 # Regression floors — set 5% below the measured baseline (Qortia REH's own
 # convention, evals/README.md in the qortia repo). First real run on this

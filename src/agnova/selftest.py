@@ -31,9 +31,9 @@ import coincurve
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from agnova import config as agent_config  # noqa: E402
-from agnova import nostr  # noqa: E402
-from agnova.supervise import bad, ok  # noqa: E402
+from agnova import config as agent_config
+from agnova import nostr
+from agnova.supervise import bad, ok
 
 
 def upgrade(port: int) -> tuple[bool, str]:

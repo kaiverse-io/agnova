@@ -153,7 +153,7 @@ def test_load_reports_actionable_errors(monkeypatch: pytest.MonkeyPatch, tmp_pat
 
     with pytest.raises(SystemExit, match="available: scout"):
         config.load()
-    with pytest.raises(SystemExit, match="expected agents/missing.env"):
+    with pytest.raises(SystemExit, match=r"expected agents/missing\.env"):
         config.load("missing")
     with pytest.raises(SystemExit, match="BUZZ_PRIVATE_KEY is not set"):
         config.load("scout")
@@ -325,7 +325,7 @@ def test_runtime_read_lock_and_missing_keys(
         runtime.read_lock()
 
     (tmp_path / runtime.LOCK).unlink()
-    with pytest.raises(SystemExit, match="no runtime.lock"):
+    with pytest.raises(SystemExit, match=r"no runtime\.lock"):
         runtime.read_lock()
 
 

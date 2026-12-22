@@ -67,14 +67,14 @@ import time
 import urllib.request
 import zipfile
 from collections import Counter
-from datetime import date
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from agnova.memory import DEFAULT_MEMORY_TYPE, MemoryItem  # noqa: E402
-from agnova.memory.git_backend import (  # noqa: E402
+from agnova.memory import DEFAULT_MEMORY_TYPE, MemoryItem
+from agnova.memory.git_backend import (
     _RECALL_MAX_HITS,
     _RECALL_MAX_TOTAL_CHARS,
     GitMemoryBackend,
@@ -94,9 +94,67 @@ VENDORED = Path(__file__).resolve().parent / "datasets" / "fiqa"
 # words, so the ranking arms are scored on those; the raw-question collapse is
 # reported separately rather than hidden by this reduction.
 _STOPWORDS = frozenset(
-    """a an and are as at be but by can do does for from had has have how i if in into is it
-    its me my no not of on or should so than that the their them then there these they this to
-    us was we what when where which who why will with would you your""".split()
+    [
+        "a",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "but",
+        "by",
+        "can",
+        "do",
+        "does",
+        "for",
+        "from",
+        "had",
+        "has",
+        "have",
+        "how",
+        "i",
+        "if",
+        "in",
+        "into",
+        "is",
+        "it",
+        "its",
+        "me",
+        "my",
+        "no",
+        "not",
+        "of",
+        "on",
+        "or",
+        "should",
+        "so",
+        "than",
+        "that",
+        "the",
+        "their",
+        "them",
+        "then",
+        "there",
+        "these",
+        "they",
+        "this",
+        "to",
+        "us",
+        "was",
+        "we",
+        "what",
+        "when",
+        "where",
+        "which",
+        "who",
+        "why",
+        "will",
+        "with",
+        "would",
+        "you",
+        "your",
+    ]
 )
 
 
@@ -113,7 +171,7 @@ def _fetch() -> Path:
         return target
     CACHE.mkdir(parents=True, exist_ok=True)
     print(f"downloading {BEIR_URL} …", flush=True)
-    with urllib.request.urlopen(BEIR_URL, timeout=300) as resp:  # noqa: S310 - pinned https host
+    with urllib.request.urlopen(BEIR_URL, timeout=300) as resp:
         blob = resp.read()
     with zipfile.ZipFile(io.BytesIO(blob)) as zf:
         zf.extractall(CACHE)
@@ -154,7 +212,7 @@ def _seed(home: Path, docs: dict[str, str]) -> None:
             f"---\nid: {mid}\ntype: {DEFAULT_MEMORY_TYPE}\n---\n\n{content}\n", encoding="utf-8"
         )
         pointers.append(f"- [{mid}] {content}")
-    day = home / "memory" / f"{date.today().isoformat()}.md"
+    day = home / "memory" / f"{datetime.now(UTC).date().isoformat()}.md"
     # remember() rstrips the "# <date>\n\n" header before appending, so there is
     # no blank line between header and first pointer. Match it exactly.
     day.write_text(f"# {day.stem}\n" + "\n".join(pointers) + "\n", encoding="utf-8")

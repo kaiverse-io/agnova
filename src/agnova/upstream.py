@@ -61,7 +61,7 @@ def remote_tags(repo: str) -> list[tuple[tuple[int, int, int], str, str]]:
     # S603/S607: `git` is resolved from PATH deliberately — pinning an absolute
     # path would break every environment that installs it somewhere else. The
     # only interpolated value is the repo URL from the lock file.
-    argv = ["git", "ls-remote", "--tags", "--refs", repo]  # noqa: S607
+    argv = ["git", "ls-remote", "--tags", "--refs", repo]
     out = subprocess.run(  # noqa: S603
         argv,
         capture_output=True,
@@ -88,7 +88,7 @@ def check() -> int:
     if not releases:
         raise SystemExit("upstream publishes no release tags — cannot resolve a version")
 
-    latest_version, latest_name, latest_sha = releases[-1]
+    _latest_version, latest_name, latest_sha = releases[-1]
     print(f"{DIM}pinned {RESET}{lock['ref']}  {DIM}{lock['sha'][:12]}{RESET}")
     print(f"{DIM}latest {RESET}{latest_name}  {DIM}{latest_sha[:12]}{RESET}")
 

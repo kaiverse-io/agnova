@@ -113,7 +113,7 @@ def test_upstream_connects_direct_without_tls(monkeypatch: pytest.MonkeyPatch) -
         return reader, upstream_writer
 
     monkeypatch.setattr(frontdoor.asyncio, "open_connection", open_connection)
-    reader, writer = asyncio.run(frontdoor.Upstream("ws://relay.example:80", None, None).connect())
+    _reader, writer = asyncio.run(frontdoor.Upstream("ws://relay.example:80", None, None).connect())
     assert writer.tls is None
 
 

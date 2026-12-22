@@ -54,6 +54,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import json
 import os
 import secrets
@@ -67,7 +68,7 @@ import coincurve
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from agnova import nostr  # noqa: E402
+from agnova import nostr
 
 # Enough for any request head buzz-acp sends; a client that exceeds it is
 # malfunctioning, and refusing beats buffering without bound.
@@ -261,12 +262,10 @@ async def pipe(src: asyncio.StreamReader, dst: asyncio.StreamWriter) -> None:
         # S110 by design: the peer hung up mid-copy. That is an ordinary
         # disconnect, not an error, and logging one per closed socket would
         # bury the log.
-        pass  # noqa: S110
+        pass
     finally:
-        try:
+        with contextlib.suppress(Exception):
             dst.close()
-        except Exception:  # noqa: S110
-            pass
 
 
 class FrontDoor:
@@ -365,10 +364,8 @@ class FrontDoor:
         except (asyncio.IncompleteReadError, ConnectionResetError, BrokenPipeError):
             pass
         finally:
-            try:
+            with contextlib.suppress(Exception):
                 writer.close()
-            except Exception:  # noqa: S110
-                pass
 
     async def handle(
         self, client_reader: asyncio.StreamReader, client_writer: asyncio.StreamWriter
@@ -410,13 +407,11 @@ class FrontDoor:
 
         try:
             up_reader, up_writer = await self.upstream.connect()
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 -- translate any upstream failure into HTTP 502
             self.log(f"  upstream failed: {exc}")
             client_writer.write(b"HTTP/1.1 502 Bad Gateway\r\nContent-Length: 0\r\n\r\n")
-            try:
+            with contextlib.suppress(Exception):
                 await client_writer.drain()
-            except Exception:  # noqa: S110 — peer already gone; nothing to report
-                pass
             client_writer.close()
             return
 
@@ -489,10 +484,8 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=default_port)
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args()
-    try:
+    with contextlib.suppress(KeyboardInterrupt):
         asyncio.run(build(quiet=args.quiet).serve(args.host, args.port))
-    except KeyboardInterrupt:
-        pass
 
 
 if __name__ == "__main__":

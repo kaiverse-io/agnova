@@ -75,7 +75,7 @@ def frontdoor() -> Iterator[tuple[int, coincurve.PrivateKey]]:
     secret_raw = os.environ.get("BUZZ_PRIVATE_KEY") or coincurve.PrivateKey().to_hex()
     port = _free_port()
     env = {**os.environ, "BUZZ_RELAY_URL": _RELAY_URL, "BUZZ_PRIVATE_KEY": secret_raw}
-    proc = subprocess.Popen(  # noqa: S603
+    proc = subprocess.Popen(
         [sys.executable, str(_SRC / "agnova" / "frontdoor.py"), "--port", str(port), "--quiet"],
         env=env,
         stdout=subprocess.DEVNULL,
