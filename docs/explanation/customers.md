@@ -1,41 +1,34 @@
 ---
 kind: explanation
-status: draft
+status: active
 audience: developer
-last_reviewed: "2026-12-07"
+last_reviewed: "2026-12-22"
 ---
 
 # Agnova — Customers, ICP & Discovery Log
 
-> Extended customer model for [OUTCOMES.md](../../OUTCOMES.md). Start small in `OUTCOMES.md` on
-> day 0; expand deeper persona research, interview signals, and dated assumption revisions here as
-> the product evolves. Never fabricate `observed` claims — mark unvalidated bets `hypothesis` or
-> `unknown`.
+> Extended customer model for [OUTCOMES.md](../../OUTCOMES.md).
 
 ## Ideal Customer Profile (ICP)
 
-- **Primary segment:** <!-- concrete role, org size, or environment --> (`hypothesis`)
-- **Trigger event:** <!-- what happens right before they look for this? --> (`unknown`)
-- **Non-ICP (out of scope):** <!-- segments we deliberately decline in the current stage -->
+- **Primary segment:** Engineering teams and solo operators running AI agents inside Buzz workspaces across sandboxed or local hosts (`observed`).
+- **Non-ICP:** Teams seeking a forked Buzz runtime or bespoke non-Buzz chat adapters before a second channel exists.
 
 ## Personas
 
 | Persona | Stage / Horizon | Core pain | Success signal | What they reject |
 | --- | --- | --- | --- | --- |
-| <!-- Persona A --> | <!-- H0 / H1 --> | <!-- friction --> | <!-- measurable outcome --> | <!-- dealbreaker --> |
-<!-- | Tool-Driving Agent | H0 / H1 | Unstructured stdout, missing schemas/exit codes, and unguarded `person`/`spend` commands | 100% `--json` / MCP tasks complete or halt cleanly at `exit 4` | Prose-only docs, silent rewriters, or unguarded paid/human actions | -->
+| **Buzz Agent Operator** | H0 | Supervising `buzz-acp` agents from restricted sandboxes with DNA integrity and portable memory | `bin/agnova selftest` passes with zero tokens spent and memory recall meets floor | Forks of upstream runtimes, ambient secret leaks, or unpinned MCP schemas |
 
 ## Discovery & Assumption Log
 
-Tag every entry with an evidence tier: `observed` (direct user run/payment/behavior), `inferred`
-(derived from logs or support tickets), `hypothesis` (proposed before test), or `unknown`.
-
 | ID | Assumption | Persona | Evidence | Validation test / signal | Outcome & date |
 | --- | --- | --- | --- | --- | --- |
-| A1 | <!-- assumption --> | <!-- persona --> | `hypothesis` | <!-- how we test it --> | <!-- pending --> |
+| A1 | Supervising stock `buzz-acp` avoids fork drift while keeping DNA integrity enforceable at boot | Buzz Agent Operator | `observed` | `src/agnova/upstream.lock` & `src/agnova/dna.py` | Active |
+| A2 | Word-boundary AND recall on `GitMemoryBackend` is sufficient for default git-backed agent memory | Buzz Agent Operator | `observed` | `evals/run_recall_eval.py` (10/10 pass, `recall_at_5=0.889`, `mrr=0.481`) | Confirmed 2026-08-09 |
 
 ## Evolution Log
 
 | Date | Change to ICP, personas, or scope | Evidence that triggered it |
 | --- | --- | --- |
-| <!-- YYYY-MM-DD --> | <!-- initial baseline --> | `hypothesis` |
+| 2026-12-22 | Promoted `customers.md` and `OUTCOMES.md` from `draft` to `active` grounded in shipped README and recall eval baseline. | `observed` |

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import uuid
-from datetime import date
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -254,7 +254,7 @@ class GitMemoryBackend:
 
     def remember(self, items: list[dict[str, Any]]) -> list[MemoryItem]:
         self.entries_dir.mkdir(parents=True, exist_ok=True)
-        today = self.memory_dir / f"{date.today().isoformat()}.md"
+        today = self.memory_dir / f"{datetime.now(UTC).date().isoformat()}.md"
         self.memory_dir.mkdir(parents=True, exist_ok=True)
         stored: list[MemoryItem] = []
         daily_lines: list[str] = []

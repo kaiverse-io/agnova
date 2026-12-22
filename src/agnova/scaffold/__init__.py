@@ -65,7 +65,7 @@ def _running_version() -> tuple[str, str]:
     try:
         raw = metadata.distribution("agnova").read_text("direct_url.json")
         sha = str(json.loads(raw)["vcs_info"]["commit_id"]) if raw else ""
-    except Exception:
+    except (metadata.PackageNotFoundError, KeyError, TypeError, ValueError, OSError):
         sha = ""
     try:
         ref = f"v{metadata.version('agnova')}"
@@ -89,7 +89,7 @@ def init(name: str, root: Path, owner: str = "", relay: str = "") -> int:
         raise SystemExit(f"agent name {name!r} must be a plain identifier: letters, digits, _")
 
     ref, sha = _running_version()
-    today = dt.date.today()
+    today = dt.datetime.now(dt.UTC).date()
     written: list[str] = []
     skipped: list[str] = []
 

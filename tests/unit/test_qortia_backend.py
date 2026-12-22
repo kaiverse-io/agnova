@@ -383,7 +383,7 @@ def test_outcome_propagates_a_rejected_value_as_qortia_error(
 
 def test_non_2xx_raises_with_detail(monkeypatch: pytest.MonkeyPatch) -> None:
     _install(monkeypatch, 500, {"detail": "internal error"})
-    with pytest.raises(QortiaError, match="HTTP 500.*internal error"):
+    with pytest.raises(QortiaError, match=r"HTTP 500.*internal error"):
         _backend().recall("dharma")
 
 

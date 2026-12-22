@@ -35,8 +35,8 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from agnova import config as agent_config  # noqa: E402
-from agnova import nostr  # noqa: E402
+from agnova import config as agent_config
+from agnova import nostr
 
 
 def tail(out: str) -> str:
@@ -81,7 +81,7 @@ def has_remote(home: Path) -> bool:
 
 def create_bundle(home: Path, dest: Path) -> bool:
     """Write a git bundle of HEAD to dest. Returns False on failure."""
-    code, out = run(["git", "bundle", "create", str(dest), "HEAD"], home)
+    code, _out = run(["git", "bundle", "create", str(dest), "HEAD"], home)
     return code == 0 and dest.is_file()
 
 
@@ -258,7 +258,7 @@ def main() -> None:
             once()
         except subprocess.TimeoutExpired:
             log("checkpoint: git timed out — will retry next tick")
-        except Exception as exc:  # a checkpoint loop must never be what kills the agent
+        except Exception as exc:  # noqa: BLE001 -- checkpoint loop must never kill the agent
             log(f"checkpoint: unexpected error — {exc}")
         time.sleep(cfg.checkpoint_interval)
 

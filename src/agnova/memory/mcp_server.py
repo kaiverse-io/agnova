@@ -221,7 +221,7 @@ def _handle(backend: MemoryBackend, message: dict[str, Any]) -> dict[str, Any] |
         try:
             result = _call_tool(backend, str(params.get("name")), params.get("arguments") or {})
             return {"jsonrpc": "2.0", "id": mid, "result": result}
-        except Exception as exc:  # tool errors are returned, not process-fatal
+        except Exception as exc:  # noqa: BLE001 -- tool errors are returned, not process-fatal
             return {
                 "jsonrpc": "2.0",
                 "id": mid,

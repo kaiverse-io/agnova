@@ -43,7 +43,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run_scale_eval import _fetch, _keywords, _load  # noqa: E402
+from run_scale_eval import _fetch, _keywords, _load
 
 _BATCH = 500
 
