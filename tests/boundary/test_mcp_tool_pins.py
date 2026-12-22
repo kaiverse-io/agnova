@@ -33,8 +33,7 @@ def _find_invisible_cf_chars(text: str) -> list[str]:
 def test_mcp_tool_schemas_match_pins() -> None:
     """Every agnova-memory MCP tool matches its pinned SHA-256 and has no Cf chars."""
     assert _PINS_PATH.is_file(), f"Missing MCP pin file: {_PINS_PATH}"
-    pins_doc = json.loads(_PINS_PATH.read_text(encoding="utf-8"))
-    pinned_tools = pins_doc["tools"]
+    pinned_tools = json.loads(_PINS_PATH.read_text(encoding="utf-8"))
 
     reply = _handle(
         cast(MemoryBackend, object()), {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
@@ -57,7 +56,7 @@ def test_mcp_tool_schemas_match_pins() -> None:
         assert not cf_chars, f"Tool {name!r} contains invisible Unicode Cf chars: {cf_chars}"
 
         digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-        expected = pinned_tools[name]["sha256"]
+        expected = pinned_tools[name]
         assert digest == expected, (
             f"Tool {name!r} schema/description changed ({digest} != {expected}); "
             "update mcp-tools.pins.json with owner review if intentional."
